@@ -81,7 +81,7 @@ This is an average, not a live feed: the widget knows nothing about any actual d
 ## Install
 
 1. Download the APK from the
-   [latest release](https://github.com/Konstantin-Davidneko/death-counter-widget/releases/latest)
+   [latest release](https://github.com/Konstantin-Davidenko/death-counter-widget/releases/latest)
    to the phone and open it. Android asks once for permission to install apps from that source.
    The same file is kept in [`apk/`](apk/).
 2. Touch and hold an empty spot on the home screen, open **Widgets** and pick **Death Counter**.
