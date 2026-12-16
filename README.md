@@ -129,6 +129,15 @@ The app uses only the Android framework: no AndroidX, Compose, Material or Glanc
 The pictures on this page are not phone screenshots. `tools/Preview.java` renders them on a
 desktop from the app's own drawables and font, so small details differ from a real phone.
 
+## Licence
+
+You may use Death Counter, change it and share it, with or without your changes, for any
+noncommercial purpose. You may not sell it or use it commercially. The terms are the PolyForm
+Noncommercial License 1.0.0, in [LICENSE.md](LICENSE.md).
+
+That covers what was made for this project. The artwork, the font and the Gradle wrapper are the
+work of others and keep their own licences.
+
 ## Artwork and licences
 
 All artwork and the font are existing, freely licensed works: the sugar skull and the papel

@@ -3,6 +3,9 @@
 Every picture and font in the APK is an existing, commercially usable asset. Nothing was drawn
 or generated for this project, apart from the plain shapes listed at the end.
 
+These assets keep the licences listed here. The noncommercial licence of the project itself
+([LICENSE.md](LICENSE.md)) does not narrow them.
+
 The originals are kept unmodified in `assets-src/`. The vector drawables in
 `app/src/main/res/drawable/` are built from them by `tools/compose_assets.py`
 (run `python tools/compose_assets.py app/src/main/res/drawable` to rebuild).
