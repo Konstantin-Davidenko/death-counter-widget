@@ -1,6 +1,6 @@
 # Licence of Death Counter
 
-Required Notice: Copyright 2026 Konstantin-Davidneko (https://github.com/Konstantin-Davidneko/death-counter-widget)
+Required Notice: Copyright 2026 Konstantin Davidneko (https://github.com/Konstantin-Davidneko/death-counter-widget)
 
 Death Counter is offered under the PolyForm Noncommercial License 1.0.0. Its full text is the
 second half of this file, and only that text is binding. As a summary: you may use Death Counter,
