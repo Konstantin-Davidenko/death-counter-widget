@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dia de Muertos palette. -->
+    <color name="night_purple">#2B0A3D</color>
+    <color name="night_purple_light">#44135F</color>
+    <color name="marigold_orange">#FF8F00</color>
+    <color name="marigold_yellow">#FFC107</color>
+    <color name="hot_pink">#E91E63</color>
+    <color name="turquoise">#00BFA5</color>
+    <color name="bone_white">#FFF8E1</color>
+    <color name="garland_string">#CCFFF8E1</color>
+
+    <!-- Thin marigold frame of the widget. -->
+    <color name="frame">#B3FFC107</color>
+
+    <!--
+        The number (see CountPainter): gradient of the digit faces and the soft shadow below.
+        A running timer is warm, a frozen one cold, a switched-off one dull.
+    -->
+    <color name="count_face_top">#FFDD4B</color>
+    <color name="count_face_bottom">#FFB300</color>
+    <color name="count_frozen_top">#FFFFFF</color>
+    <color name="count_frozen_bottom">#9FEDE2</color>
+    <color name="count_frozen_depth">#00796B</color>
+    <color name="count_off_top">#8F72A6</color>
+    <color name="count_off_bottom">#6C4F82</color>
+    <color name="count_off_depth">#3A1A4F</color>
+    <color name="count_drop_shadow">#99140021</color>
+</resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- The app screen (MainActivity): the night purple of the widget. -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/marigold_orange</item>
+        <item name="android:navigationBarColor">@color/night_purple</item>
+        <item name="android:statusBarColor">@color/night_purple</item>
+        <item name="android:windowBackground">@color/night_purple</item>
+    </style>
+
+    <!-- The label under the number. -->
+    <style name="WidgetLabel">
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/bone_white</item>
+        <item name="android:textSize">@dimen/text_label</item>
+    </style>
+
+    <!-- The elapsed time; "tnum" keeps its digits the same width so it does not wobble. -->
+    <style name="WidgetChrono">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/turquoise</item>
+        <item name="android:textSize">@dimen/text_chrono</item>
+    </style>
+
+    <!-- The elapsed time inside the turquoise pill. -->
+    <style name="WidgetChrono.Pill">
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textColor">@color/night_purple</item>
+    </style>
+
+    <!-- The turquoise pill: a small candle and the elapsed time. -->
+    <style name="WidgetPill">
+        <item name="android:background">@drawable/pill</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/pill_pad_h</item>
+        <item name="android:paddingEnd">@dimen/pill_pad_h</item>
+    </style>
+
+    <style name="WidgetPillIcon">
+        <item name="android:layout_width">@dimen/pill_icon</item>
+        <item name="android:layout_height">@dimen/pill_icon</item>
+        <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:src">@drawable/candle</item>
+    </style>
+
+    <!-- One paper sheet of the papel picado garland. -->
+    <style name="GarlandFlag">
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:scaleType">fitXY</item>
+        <item name="android:src">@drawable/papel_flag</item>
+    </style>
+</resources>

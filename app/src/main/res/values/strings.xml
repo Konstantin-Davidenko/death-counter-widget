@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Death Counter</string>
+
+    <!-- Shown in the widget picker of the launcher. -->
+    <string name="widget_description">How many people have died worldwide since the last tap. Tap to freeze the count, again to switch it off, once more to start from zero.</string>
+
+    <!-- Noun after the number: 1 death, 2 deaths. -->
+    <plurals name="deaths">
+        <item quantity="one">death</item>
+        <item quantity="other">deaths</item>
+    </plurals>
+
+    <!-- Label under the number of a running timer; %1$s is the noun above. Full and short form. -->
+    <string name="label_since_last_tap">%1$s since last tap</string>
+    <string name="label_since_tap_short">%1$s since tap</string>
+
+    <!-- Label of a frozen timer and of a switched-off one. Full and short form. -->
+    <string name="label_paused">%1$s · paused</string>
+    <string name="label_paused_short">paused</string>
+    <string name="label_off">off · tap to start</string>
+    <string name="label_off_short">off</string>
+
+    <!-- Shown in place of the elapsed time while the timer is switched off. -->
+    <string name="time_off">--:--</string>
+
+    <!-- Placeholders shown until the first update. -->
+    <string name="preview_label_noun">deaths</string>
+    <string name="preview_label_short">deaths since tap</string>
+    <string name="preview_label_full">deaths since last tap</string>
+    <string name="info_separator">·</string>
+
+    <!-- Name of the (never shown) notification channel of the ticking service. -->
+    <string name="channel_name">Counter updates</string>
+
+    <!-- The app screen. -->
+    <string name="info_taps">Tap the counter, here or on the home screen: once to freeze it, again to switch it off, once more to start from zero.</string>
+    <string name="info_how_to">To add the widget, touch and hold an empty spot on the home screen, open Widgets and pick Death Counter.</string>
+    <string name="info_active_apps">While a counter is running and the screen is on, a background service redraws the number at every death, about twice a second. It never shows a notification, but Android lists the app under Active apps in Quick Settings. A frozen or switched-off counter needs no service, and once every widget is switched off the app leaves memory altogether.</string>
+    <string name="info_status_title">Status</string>
+
+    <!-- Lines of the state readout on the app screen. -->
+    <string name="diag_none">none</string>
+    <string name="diag_service_running">Service: running since %1$s</string>
+    <string name="diag_service_stopped">Service: not running</string>
+    <string name="diag_foreground">Last foreground start: %1$s</string>
+    <string name="diag_ticks">Service wake-ups: %1$d, last: %2$s</string>
+    <string name="diag_start">Start request (%1$s): %2$s</string>
+    <string name="diag_tick_error">Update error: %1$s</string>
+    <string name="diag_crash">App crash: %1$s</string>
+    <string name="diag_widgets">Widgets: %1$s</string>
+    <string name="diag_screen">Screen on: %1$s</string>
+    <string name="diag_system">Android %1$s (API %2$d), %3$s, app version %4$s</string>
+</resources>

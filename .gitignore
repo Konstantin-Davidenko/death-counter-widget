@@ -1,0 +1,22 @@
+# Build output and caches
+.gradle/
+.kotlin/
+build/
+local.properties
+
+# Local copies of built APKs; the published one is in apk/
+/*.apk
+
+# Desktop preview sheet, rewritten by tools/Preview.java
+/preview.png
+
+# Signing key of the local debug builds (see app/build.gradle.kts)
+keystore/
+
+# Unused artwork candidates; the list of them stays in MANIFEST.md
+assets-src/candidates/*
+!assets-src/candidates/MANIFEST.md
+
+# Editor and agent settings
+.idea/
+.claude/

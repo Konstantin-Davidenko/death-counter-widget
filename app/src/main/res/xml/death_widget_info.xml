@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Default size 2x2 cells; resizable both ways down to 2x1.
+    updatePeriodMillis is the 30-minute minimum and only a fallback for when the service is not
+    running. The "configure" activity is invisible; see StartActivity.
+    The picker shows a picture (made by tools/Preview.java) because the number is drawn by code
+    and a layout alone would have no number in it.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="lv.konst.deathcounter.StartActivity"
+    android:description="@string/widget_description"
+    android:initialLayout="@layout/widget_stack"
+    android:minHeight="110dp"
+    android:minResizeHeight="40dp"
+    android:minResizeWidth="110dp"
+    android:minWidth="110dp"
+    android:previewImage="@drawable/widget_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="2"
+    android:targetCellWidth="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Corner radius before Android 12; values-v31 switches to the system widget radius. -->
+    <dimen name="widget_corner_radius">22dp</dimen>
+
+    <!--
+        The dimensions below are used twice: by the layouts and by WidgetRenderer.countBox(),
+        which computes how large the number may be. Change a layout only through these values.
+    -->
+
+    <!-- widget_short.xml: one cell high. -->
+    <dimen name="short_garland">16dp</dimen>
+    <dimen name="short_pad_h">8dp</dimen>
+    <dimen name="short_pad_top">1dp</dimen>
+    <dimen name="short_pad_bottom">6dp</dimen>
+    <dimen name="short_count_gap">4dp</dimen>
+    <dimen name="short_info_row">14dp</dimen>
+
+    <!-- widget_stack.xml: narrow, two or more cells high. -->
+    <dimen name="stack_garland">21dp</dimen>
+    <dimen name="stack_pad_h">10dp</dimen>
+    <dimen name="stack_pad_top">2dp</dimen>
+    <dimen name="stack_pad_bottom">10dp</dimen>
+    <dimen name="stack_label_row">14dp</dimen>
+    <dimen name="stack_chrono_row">22dp</dimen>
+    <dimen name="stack_skull_min">36dp</dimen>
+
+    <!-- widget_stack_tall.xml: the same, for tall cells; the skull has a fixed size. -->
+    <dimen name="stack_tall_skull">92dp</dimen>
+    <dimen name="stack_tall_gap">6dp</dimen>
+
+    <!-- widget_wide.xml: wide, two or more cells high. -->
+    <dimen name="wide_garland">26dp</dimen>
+    <dimen name="wide_pad_h">12dp</dimen>
+    <dimen name="wide_pad_top">2dp</dimen>
+    <dimen name="wide_pad_bottom">10dp</dimen>
+    <dimen name="wide_count_gap">6dp</dimen>
+    <dimen name="wide_label_row">17dp</dimen>
+    <dimen name="wide_chrono_row">24dp</dimen>
+
+    <!--
+        Papel picado garland: width of one sheet in each layout, and the string it hangs on.
+        A sheet is 540:385, so (garland height - string offset) = sheet width / 1.4.
+    -->
+    <dimen name="short_flag_width">17dp</dimen>
+    <dimen name="stack_flag_width">24dp</dimen>
+    <dimen name="wide_flag_width">30dp</dimen>
+    <dimen name="garland_string">1.5dp</dimen>
+    <dimen name="garland_string_offset">4dp</dimen>
+    <dimen name="garland_flag_gap">1dp</dimen>
+
+    <!-- Frame of the widget and the pill around the elapsed time. -->
+    <dimen name="frame_width">1.5dp</dimen>
+    <dimen name="pill_height_stack">19dp</dimen>
+    <dimen name="pill_height_wide">20dp</dimen>
+    <dimen name="pill_pad_h">8dp</dimen>
+    <dimen name="pill_icon">12dp</dimen>
+
+    <!--
+        Text sizes are in dp on purpose: the widget has a fixed size, so the system font scale
+        must not push the text out of it.
+    -->
+    <dimen name="text_small" tools:ignore="SpUsage">10.5dp</dimen>
+    <dimen name="text_label" tools:ignore="SpUsage">11.5dp</dimen>
+    <dimen name="text_label_wide" tools:ignore="SpUsage">12.5dp</dimen>
+    <dimen name="text_chrono" tools:ignore="SpUsage">13dp</dimen>
+
+    <!-- The app screen: height of a timer card and the gap below it. -->
+    <dimen name="app_timer_height">190dp</dimen>
+    <dimen name="app_timer_gap">12dp</dimen>
+</resources>

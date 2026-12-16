@@ -1,0 +1,14 @@
+* text=auto
+
+# Scripts that must keep the line endings of their platform
+gradlew text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# The original artwork and font are kept byte for byte
+assets-src/** -text
+
+*.png binary
+*.apk binary
+*.jar binary
+*.ttf binary

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Narrow widget, two or more cells high (2x2): skull above the number.
+    Paddings are mirrored in WidgetRenderer.countBox().
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:clipToOutline="true">
+
+    <!-- Marigolds in the bottom corners. -->
+    <ImageView
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="-5dp"
+        android:layout_marginBottom="-5dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/flowers_corner" />
+
+    <ImageView
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="-5dp"
+        android:layout_marginBottom="-5dp"
+        android:importantForAccessibility="no"
+        android:scaleX="-1"
+        android:src="@drawable/flowers_corner" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include
+            layout="@layout/garland_stack"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/stack_garland" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/stack_pad_h"
+            android:paddingTop="@dimen/stack_pad_top"
+            android:paddingEnd="@dimen/stack_pad_h"
+            android:paddingBottom="@dimen/stack_pad_bottom">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/calavera" />
+
+            <!-- The number, drawn by CountPainter; as high as its picture. Its description
+                 (the number as text) is set with every update. -->
+            <ImageView
+                android:id="@+id/count"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:scaleType="fitCenter"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/label"
+                style="@style/WidgetLabel"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/stack_label_row"
+                android:text="@string/preview_label_short" />
+
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/stack_chrono_row">
+
+                <LinearLayout
+                    style="@style/WidgetPill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/pill_height_stack"
+                    android:layout_gravity="bottom">
+
+                    <ImageView
+                        style="@style/WidgetPillIcon"
+                        android:importantForAccessibility="no" />
+
+                    <Chronometer
+                        android:id="@+id/chrono"
+                        style="@style/WidgetChrono.Pill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

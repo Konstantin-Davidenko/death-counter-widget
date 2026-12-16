@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon (shown in Settings and in the widget picker): the calavera on the night purple. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/night_purple" />
+    <foreground>
+        <inset
+            android:drawable="@drawable/calavera"
+            android:inset="24%" />
+    </foreground>
+</adaptive-icon>
