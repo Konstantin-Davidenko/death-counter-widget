@@ -80,8 +80,10 @@ This is an average, not a live feed: the widget knows nothing about any actual d
 
 ## Install
 
-1. Download [`apk/death-counter-1.2.apk`](apk/death-counter-1.2.apk) to the phone and open it.
-   Android asks once for permission to install apps from that source.
+1. Download the APK from the
+   [latest release](https://github.com/Konstantin-Davidneko/death-counter-widget/releases/latest)
+   to the phone and open it. Android asks once for permission to install apps from that source.
+   The same file is kept in [`apk/`](apk/).
 2. Touch and hold an empty spot on the home screen, open **Widgets** and pick **Death Counter**.
 
 It needs Android 8.0 or newer. It was made for a Motorola ThinkPhone running Android 16; other
@@ -120,6 +122,8 @@ The app uses only the Android framework: no AndroidX, Compose, Material or Glanc
 | `app/src/test/` | unit tests of the count math and of the states |
 | `tools/` | scripts that build the vector drawables, and the desktop preview |
 | `assets-src/` | the original artwork and font, unmodified |
+| `apk/`, `docs/releases/` | the built APK and the release notes of each version |
+| `.github/workflows/release.yml` | publishes a release with that APK when a `v…` tag is pushed |
 | `death-counter-widget-spec.md` | the original brief; parts of it have since been changed |
 
 The pictures on this page are not phone screenshots. `tools/Preview.java` renders them on a

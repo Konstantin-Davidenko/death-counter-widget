@@ -1,0 +1,35 @@
+# Publishes a GitHub release when a version tag (v1.2, v1.3, ...) is pushed.
+#
+# The APK is not built here. The debug signing key is not in the repository, and a build signed
+# with another key would not install over the previous version. The release carries the APK that
+# was committed to apk/ for that version, with the notes from docs/releases/.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          apk="apk/death-counter-${version}.apk"
+          notes="docs/releases/${version}.md"
+          test -f "$apk" || { echo "::error::$apk is not in the repository"; exit 1; }
+          test -f "$notes" || { echo "::error::$notes is not in the repository"; exit 1; }
+          gh release create "$GITHUB_REF_NAME" "$apk" \
+            --verify-tag \
+            --title "Death Counter ${version}" \
+            --notes-file "$notes"
