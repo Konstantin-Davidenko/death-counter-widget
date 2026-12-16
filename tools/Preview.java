@@ -29,6 +29,7 @@ import org.w3c.dom.NodeList;
  *
  * Usage: java Preview.java <app/src/main/res> <out.png> [count [--one <width dp> <height dp>]]
  *        java Preview.java <app/src/main/res> <out.png> --row <width>x<height>:<state>:<count>[:<time>] ...
+ *        java Preview.java <app/src/main/res> <out.png> --social
  */
 public class Preview {
 
@@ -98,6 +99,10 @@ public class Preview {
         initCountMetrics();
         if (args.length > 2 && args[2].equals("--row")) {
             row(args);
+            return;
+        }
+        if (args.length > 2 && args[2].equals("--social")) {
+            social(args);
             return;
         }
         if (args.length > 3 && args[3].equals("--one")) {
@@ -176,6 +181,136 @@ public class Preview {
         }
         g.dispose();
         ImageIO.write(img, "png", new File(args[1]));
+    }
+
+    // ---- the social preview card of the repository ----
+
+    /**
+     * The picture GitHub shows when the repository is shared, 1280 x 640 px:
+     * java Preview.java <app/src/main/res> <out.png> --social
+     *
+     * GitHub may crop up to 80 px from every side, so the text and the widget stay inside that
+     * border and only decoration crosses it.
+     */
+    static void social(String[] args) throws Exception {
+        final int w = 1280, h = 640, safe = 80;
+        BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = hints(img.createGraphics());
+        g.setPaint(new GradientPaint(0, 0, PURPLE_LIGHT, 0, h, new Color(0x1B0627)));
+        g.fillRect(0, 0, w, h);
+
+        // The widget stands on the right, as tall as the safe area.
+        float widgetW = 185, widgetH = 270, k = (h - 2f * safe) / widgetH;
+        float left = w - safe - widgetW * k, top = safe;
+        g.setPaint(new RadialGradientPaint(left + widgetW * k / 2, h / 2f, 440, new float[] {0f, 1f},
+                new Color[] {new Color(0xE9, 0x1E, 0x63, 0x70), new Color(0xE9, 0x1E, 0x63, 0)}));
+        g.fillRect(0, 0, w, h);
+
+        for (int i = 6; i >= 1; i--) { // a soft shadow under the widget
+            float grow = i * 4f, corner = 2 * RADIUS * k + 2 * grow;
+            g.setColor(new Color(0x10, 0x00, 0x1A, 0x18));
+            g.fill(new RoundRectangle2D.Float(left - grow, top - grow + 12, widgetW * k + 2 * grow,
+                    widgetH * k + 2 * grow, corner, corner));
+        }
+
+        // Decoration that may be cropped: a garland along the top, marigolds along the bottom.
+        Graphics2D garland = (Graphics2D) g.create();
+        garland.scale(2.6, 2.6);
+        garland(garland, w / 2.6f, 24, 27);
+        garland.dispose();
+        for (int i = 0; i * 68 < w + 68; i++) {
+            float size = i % 2 == 0 ? 62 : 46;
+            draw(g, marigold, i * 68 - size / 2, h - 30 - size / 2, size, size, false);
+        }
+
+        Graphics2D one = (Graphics2D) g.create();
+        one.translate(left, top);
+        one.scale(k, k);
+        elapsed = "1:00:00";
+        widget(one, widgetW, widgetH, 7259, 0); // an hour and the deaths of an hour
+        one.dispose();
+
+        float column = left - 48 - safe;
+        float height = socialText(g, safe, 0, column, false);
+        socialText(g, safe, safe + (h - 2 * safe - height) / 2, column, true);
+        g.dispose();
+        ImageIO.write(img, "png", new File(args[1]));
+    }
+
+    /** Lays out the text of the card from y downwards and returns its bottom; draws it if asked to. */
+    static float socialText(Graphics2D g, float x, float y, float width, boolean paint) {
+        Font kicker = pillFont.deriveFont(21f)
+                .deriveFont(java.util.Map.of(java.awt.font.TextAttribute.TRACKING, 0.14f));
+        Font body = textFont.deriveFont(31f);
+        float titleSize = 118f, pitch = 42f;
+
+        y += 16;
+        if (paint) {
+            g.setFont(kicker);
+            g.setColor(TURQUOISE);
+            g.drawString("ANDROID HOME-SCREEN WIDGET", x, y);
+        }
+        y += 34 - digitTop * titleSize; // digitTop is negative: the height of the capitals, roughly
+        for (String line : new String[] {"Death", "Counter"}) {
+            if (paint) title(g, line, titleSize, x, y);
+            y += 0.93f * titleSize;
+        }
+        y += DEPTH * titleSize - 0.93f * titleSize + 58;
+
+        g.setFont(body);
+        FontMetrics fm = g.getFontMetrics();
+        String[] texts = {"Counts how many people have died worldwide since you last tapped it.",
+                "See the time you spend from another perspective."};
+        Color[] colors = {BONE, YELLOW};
+        for (int i = 0; i < texts.length; i++) {
+            for (String line : wrap(texts[i], fm, width)) {
+                if (paint) {
+                    g.setColor(colors[i]);
+                    g.drawString(line, x, y);
+                }
+                y += pitch;
+            }
+            y += 16;
+        }
+        return y - 16 - pitch + fm.getDescent();
+    }
+
+    /** A line of the title in the number's font, raised like the number. */
+    static void title(Graphics2D g, String s, float size, float x, float baseline) {
+        Font font = countFont.deriveFont(size).deriveFont(java.util.Map.of(
+                java.awt.font.TextAttribute.KERNING, java.awt.font.TextAttribute.KERNING_ON));
+        java.awt.Shape face = new java.awt.font.TextLayout(s, font, g.getFontRenderContext())
+                .getOutline(AffineTransform.getTranslateInstance(x, baseline));
+        float depth = DEPTH * size;
+        Graphics2D d = (Graphics2D) g.create();
+        for (int i = 3; i >= 1; i--) {
+            d.setColor(new Color(0x14, 0x00, 0x21, 0x24));
+            d.setStroke(new BasicStroke(i * SHADOW_BLUR * size * 0.7f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            d.draw(AffineTransform.getTranslateInstance(0, depth + SHADOW_DROP * size).createTransformedShape(face));
+        }
+        d.setColor(PINK);
+        for (float o = depth; o > 0; o -= 0.5f) d.fill(AffineTransform.getTranslateInstance(0, o).createTransformedShape(face));
+        d.setColor(ORANGE);
+        d.fill(AffineTransform.getTranslateInstance(0, LIP * size).createTransformedShape(face));
+        d.setPaint(new GradientPaint(0, baseline + digitTop * size, Color.WHITE, 0, baseline, new Color(0xFFE7A8)));
+        d.fill(face);
+        d.dispose();
+    }
+
+    static List<String> wrap(String s, FontMetrics fm, float width) {
+        List<String> lines = new ArrayList<>();
+        String line = "";
+        for (String word : s.split(" ")) {
+            String longer = line.isEmpty() ? word : line + " " + word;
+            if (!line.isEmpty() && fm.stringWidth(longer) > width) {
+                lines.add(line);
+                line = word;
+            } else {
+                line = longer;
+            }
+        }
+        lines.add(line);
+        return lines;
     }
 
     static Graphics2D hints(Graphics2D g) {
